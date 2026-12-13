@@ -47,7 +47,7 @@
   </ul>
 
   <h2>3. 零网络请求与不含任何 AI 功能</h2>
-  <p>游簿（PlayQuill）是一款纯粹的离线本地应用：应用<strong>不申请网络连接权限</strong>，不向开发者服务器或任何第三方接口发起网络请求或上传数据。同时，本应用<strong>不包含任何 AI 功能</strong>，不内置、不托管、不调用任何大模型或人工智能接口，也不会生成任何文本、图像或其他内容。所有界面渲染、数据校验、筛选、评分与强化概率计算均在你的本机离线完成；若你在应用外使用自己的 Agent 或文本编辑器整理你本机工作区中的 JSON/Markdown 文件，该过程完全在应用外由你自主进行。</p>
+  <p>游簿（PlayQuill）是一款纯粹的离线本地应用：应用<strong>不发起任何网络请求</strong>，不设开发者云端服务器，不向任何第三方接口上传或回传数据（在 macOS 沙盒中仅保留系统内置 WebKit 本地界面渲染子进程启动所需的系统权限，并在页面内通过严格的离线安全策略禁止一切出站连接；仅当你主动点击本隐私政策外部链接时由系统浏览器打开）。同时，本应用<strong>不包含任何 AI 功能</strong>，不内置、不托管、不调用任何大模型或人工智能接口，也不会生成任何文本、图像或其他内容。所有界面渲染、数据校验、筛选、评分与强化概率计算均在你的本机离线完成；若你在应用外使用自己的 Agent 或文本编辑器整理你本机工作区中的 JSON/Markdown 文件，该过程完全在应用外由你自主进行。</p>
 
   <h2>4. 账号、追踪与第三方统计</h2>
   <p>游簿无需在线注册或登录任何开发者账号，不嵌入广告 SDK、不进行跨应用追踪，也不向开发者发送行为分析或使用统计数据。</p>
@@ -64,11 +64,11 @@
   <div class="meta">
     Effective Date: <strong>2026-12-12</strong> · Operator: <strong>Jinfu Chen</strong> · Contact: <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>
   </div>
-  <p>PlayQuill is a purely offline-first local UI and game progress workspace app. We do not require online registration or developer accounts, do not request network access, do not include any AI or content-generation features, do not run analytics or ad tracking SDKs, and do not collect your personal workspace data on developer servers.</p>
+  <p>PlayQuill is a purely offline-first local UI and game progress workspace app. We do not require online registration or developer accounts, do not initiate any outbound network requests, do not include any AI or content-generation features, do not run analytics or ad tracking SDKs, and do not collect your personal workspace data on developer servers.</p>
   <ul>
     <li><strong>Built-In Fictional Game Example:</strong> Shan Hai Jing (《山海经》) is a fictional game created specifically to demonstrate PlayQuill's features. When no personal workspace is saved, PlayQuill displays this curated offline example (original characters, equipment, and original artwork) containing no real games, player accounts, or UIDs. Notes edited inside the example stay isolated in device-local storage and are never copied when you create a personal profile.</li>
     <li><strong>Local Workspace &amp; Preferences:</strong> Creating a profile creates a local workspace, not an online account. All guides, goals, daily check-ins, local profiles, custom avatars, and game records stay inside the local or iCloud Drive folder you explicitly grant via the system file picker. Security-scoped bookmarks and UI preferences are stored locally on your device.</li>
-    <li><strong>Zero Network Requests &amp; No AI Features:</strong> PlayQuill requests no network entitlements and sends no data to developer servers or third-party endpoints. PlayQuill contains no AI features, calls no LLM APIs, and generates no content—it serves strictly as an offline local UI viewer and deterministic on-device calculator. Any customization of your local JSON/Markdown workspace files with external agents or text editors happens entirely outside the app.</li>
+    <li><strong>Zero Network Requests &amp; No AI Features:</strong> PlayQuill initiates no outbound network requests and sends no data to developer servers or third-party endpoints (on macOS, App Sandbox includes the system WebKit entitlement required to launch Apple's out-of-process WKWebView renderer for local files, while an enforced offline Content-Security-Policy blocks all network connections; external links such as this policy only open in the system browser when clicked). PlayQuill contains no AI features, calls no LLM APIs, and generates no content—it serves strictly as an offline local UI viewer and deterministic on-device calculator. Any customization of your local JSON/Markdown workspace files with external agents or text editors happens entirely outside the app.</li>
     <li><strong>Deletion &amp; Control:</strong> You can disconnect any workspace in PlayQuill Settings without deleting your files, and manage or delete your workspace folder directly in Finder or the Files app at any time.</li>
     <li><strong>Independent Tool Notice:</strong> PlayQuill is an independent local utility for third-party game records and is not affiliated with or endorsed by any third-party game publisher, AI provider, or data service. For questions, contact <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>.</li>
   </ul>
