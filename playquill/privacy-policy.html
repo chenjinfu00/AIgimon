@@ -17,7 +17,6 @@
     p, li { margin: 8px 0; }
     ul { padding-left: 22px; }
     .meta { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .notice { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 16px 0 24px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
@@ -28,49 +27,49 @@
 <main>
   <h1>游簿（PlayQuill）隐私政策</h1>
   <div class="meta">
-    生效日期：<strong>2026-12-12</strong> · 更新日期：<strong>2026-12-13</strong><br>
+    生效日期：<strong>2026-12-12</strong> · 更新日期：<strong>2026-12-23</strong>（适用 v1.1+）<br>
     运营者：<strong>Jinfu Chen</strong> · 联系邮箱：<a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a><br>
-    <a href="./support.html">技术支持 / Support</a> · <a href="../">AIgimon 首页</a>
+    <a href="./support.html">技术支持 / Support</a> · <a href="./">游簿首页</a> · <a href="../">AIgimon 首页</a>
   </div>
 
-  <p>游簿（PlayQuill）是一款纯粹的离线优先本地 UI 展示与数据工作区工具。我们重视你的隐私，本政策说明游簿在使用过程中如何处理相关信息以及你可以如何管理自己的数据。</p>
+  <p>游簿（PlayQuill）是一款纯粹的离线优先本地多用途工作区、交互式路线树、书影音可视化档案与游戏资料展示应用。我们重视你的隐私，本政策说明游簿在使用过程中如何处理相关信息以及你可以如何管理自己的数据。</p>
 
-  <h2>1. 内置虚构游戏示例《山海经》与设备内存储</h2>
-  <p>《山海经》是我们专门为演示游簿功能而设定的虚构游戏示例。无已保存个人工作区时，游簿默认展示该内置离线示例（包含原创角色、兵器、行装数据与原创图片），不包含任何真实游戏或真实玩家账号/UID。你在示例模式中编辑的「攻略与目标」笔记仅独立保存在当前设备的本地存储中；当你点击「创建我的账号」建立个人工作区时，示例角色、装备与示例笔记均不会被复制到你的个人目录中。</p>
+  <h2>1. 内置原创示例与设备内存储</h2>
+  <p>未保存工作区时，游簿先显示六种账号类型与中英文语言切换。只有选择「游戏养成（Game Builds）」并点「先体验《山海经》示例」后才会打开内置虚构示例。示例中的新编辑只在当前窗口临时保留，不会写入个人账号。空白游戏账号不预置第三方商业游戏，仅在用户自行添加兼容目录（支持的可选目录名为 <code>genshin/</code>、<code>zzz/</code>、<code>hsr/</code>、<code>wuwa/</code>）后动态呈现对应模块。</p>
 
   <h2>2. 选择的工作区与设备内偏好</h2>
   <ul>
-    <li><strong>工作区文件完全归你所有</strong>：「创建我的账号」创建的是本机档案而非在线云账号。你在个人工作区中的多用户档案（昵称、自定义本地头像）、跨游戏攻略与目标、每日打卡记录、角色/装备记录与待审阅提案均仅保存在你通过系统文件选择器显式授权的文件夹内。</li>
-    <li><strong>仅保存必要的本机设置</strong>：应用在设备本地保存文件夹安全访问书签（Security-Scoped Bookmark）及界面偏好（外观、版面密度、默认排序与计算参数），用于下次启动优先恢复个人工作区。</li>
+    <li><strong>工作区文件完全归你所有</strong>：「创建我的账号」创建的是本机档案而非在线云账号。你在个人工作区中的六类多用户档案（昵称、自定义本地头像、<code>user.json</code>）、根目录 <code>AGENTS.md</code> 规范文件（覆盖更新前先备份至 <code>backups/AGENTS-&lt;时间戳&gt;.md</code>）、多课题文档、交互路线树、书影音档案、复核清单、跨游戏攻略、可选游戏 UID（由你在「设置 → 数据与账号」自主开关 <code>preferences.saveUid</code> 决定是否保存在 <code>&lt;game&gt;/profile.json</code>）、手动导入的 DPS 报告与每日打卡记录均仅保存在你通过系统文件选择器显式授权的文件夹内。</li>
+    <li><strong>仅保存必要的本机设置与文件系统元数据校验</strong>：应用通过 <code>UserDefaults</code>（对应隐私清单 <code>CA92.1</code>）在设备本地保存文件夹安全访问书签（Security-Scoped Bookmark）与界面语言偏好（<code>playQuillLanguage</code>），通过文件时间戳 API（<code>3B52.1</code>）校验授权目录内的文件类型与符号链接安全，并在本机界面存储中保存外观、版面密度、默认排序与计算参数，用于下次启动优先恢复个人工作区。</li>
     <li><strong>云同步说明</strong>：如果你主动将工作区存放在 iCloud Drive 或其他云盘目录，文件同步由你选择的云服务按其自身隐私政策处理。断开工作区连接不会删除原文件夹中的任何文件。</li>
-    <li><strong>系统分享与导出</strong>：当你使用导出或系统分享时，应用可能在系统临时目录生成临时导出文件并交由你选择的分享目标处理，临时文件的清理时间由操作系统管理。</li>
+    <li><strong>系统分享与导出</strong>：当你使用导出（如导出 <code>AGENTS.md</code>）或系统分享时，应用可能在系统临时目录生成临时导出文件并交由你选择的分享目标处理，临时文件的清理时间由操作系统管理。</li>
   </ul>
 
   <h2>3. 零网络请求与不含任何 AI 功能</h2>
-  <p>游簿（PlayQuill）是一款纯粹的离线本地应用：应用<strong>不发起任何网络请求</strong>，不设开发者云端服务器，不向任何第三方接口上传或回传数据（在 macOS 沙盒中仅保留系统内置 WebKit 本地界面渲染子进程启动所需的系统权限，并在页面内通过严格的离线安全策略禁止一切出站连接；仅当你主动点击本隐私政策外部链接时由系统浏览器打开）。同时，本应用<strong>不包含任何 AI 功能</strong>，不内置、不托管、不调用任何大模型或人工智能接口，也不会生成任何文本、图像或其他内容。所有界面渲染、数据校验、筛选、评分与强化概率计算均在你的本机离线完成；若你在应用外使用自己的 Agent 或文本编辑器整理你本机工作区中的 JSON/Markdown 文件，该过程完全在应用外由你自主进行。</p>
+  <p>游簿（PlayQuill）是一款纯粹的离线本地应用：应用<strong>不发起任何网络请求</strong>，不设开发者云端服务器，不向任何第三方接口上传或回传数据（在 macOS 沙盒中仅保留系统内置 WebKit 本地界面渲染子进程启动所需的系统权限，并在页面内通过严格的离线安全策略 <code>connect-src 'none'</code> 禁止一切出站连接）。同时，本应用<strong>不包含任何 AI 功能</strong>，不内置、不托管、不调用任何大模型或人工智能接口，也不会生成任何文本、图像或其他内容。所有界面渲染、快速搜索、思维导图布局、书影音图表、数据校验、筛选、评分与强化/抽卡概率计算均在你的本机离线完成；若你在应用外使用自己的外部 Agent 或文本编辑器整理你本机工作区中的 JSON/Markdown 文件，该过程完全在应用外由你自主进行。</p>
 
   <h2>4. 账号、追踪与第三方统计</h2>
   <p>游簿无需在线注册或登录任何开发者账号，不嵌入广告 SDK、不进行跨应用追踪，也不向开发者发送行为分析或使用统计数据。</p>
 
   <h2>5. 数据管理与删除</h2>
-  <p>你可以随时在游簿「设置 → 数据文件夹」中断开工作区授权，或直接通过系统文件管理工具（Finder /「文件」）移动、备份、编辑和删除工作区文件夹中的任意文件。卸载应用将清除其本地容器内保存的示例笔记、界面偏好与访问书签。</p>
+  <p>你可以随时在游簿「设置 → 数据与账号 / 数据文件夹」中断开工作区授权、清除已保存的游戏 UID，或直接通过系统文件管理工具（Finder /「文件」）移动、备份、编辑和删除工作区文件夹中的任意文件。旧版本在设备上缓存的游戏报告和打卡记录不会自动导入、覆盖或删除。</p>
 
   <h2>6. 独立工具声明与联系方式</h2>
-  <p>游簿（PlayQuill）对第三方游戏提供独立的本地资料整理功能，与任何第三方游戏开发商、发行商或数据平台均无隶属或官方合作关系。如对本政策或数据处理有任何疑问，请联系：<a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>。</p>
+  <p>游簿（PlayQuill）为独立第三方本地资料整理与展示工具，与任何游戏开发商、发行商、大模型厂商或数据平台均无隶属或官方合作关系。如对本政策或数据处理有任何疑问，请联系：<a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>。</p>
 
   <hr>
 
   <h1>PlayQuill Privacy Policy (English)</h1>
   <div class="meta">
-    Effective Date: <strong>2026-12-12</strong> · Operator: <strong>Jinfu Chen</strong> · Contact: <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>
+    Effective Date: <strong>2026-12-12</strong> · Updated: <strong>2026-12-23</strong> (v1.1+) · Operator: <strong>Jinfu Chen</strong> · Contact: <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>
   </div>
-  <p>PlayQuill is a purely offline-first local UI and game progress workspace app. We do not require online registration or developer accounts, do not initiate any outbound network requests, do not include any AI or content-generation features, do not run analytics or ad tracking SDKs, and do not collect your personal workspace data on developer servers.</p>
+  <p>PlayQuill is a purely offline-first local multi-purpose workspace, interactive mindmap viewer, visual media catalogue, and game builds utility. We do not require online registration or developer accounts, do not initiate any outbound network requests, do not include any AI or content-generation features, do not run analytics or ad tracking SDKs, and do not collect your personal workspace data on developer servers.</p>
   <ul>
-    <li><strong>Built-In Fictional Game Example:</strong> Shan Hai Jing (《山海经》) is a fictional game created specifically to demonstrate PlayQuill's features. When no personal workspace is saved, PlayQuill displays this curated offline example (original characters, equipment, and original artwork) containing no real games, player accounts, or UIDs. Notes edited inside the example stay isolated in device-local storage and are never copied when you create a personal profile.</li>
-    <li><strong>Local Workspace &amp; Preferences:</strong> Creating a profile creates a local workspace, not an online account. All guides, goals, daily check-ins, local profiles, custom avatars, and game records stay inside the local or iCloud Drive folder you explicitly grant via the system file picker. Security-scoped bookmarks and UI preferences are stored locally on your device.</li>
-    <li><strong>Zero Network Requests &amp; No AI Features:</strong> PlayQuill initiates no outbound network requests and sends no data to developer servers or third-party endpoints (on macOS, App Sandbox includes the system WebKit entitlement required to launch Apple's out-of-process WKWebView renderer for local files, while an enforced offline Content-Security-Policy blocks all network connections; external links such as this policy only open in the system browser when clicked). PlayQuill contains no AI features, calls no LLM APIs, and generates no content—it serves strictly as an offline local UI viewer and deterministic on-device calculator. Any customization of your local JSON/Markdown workspace files with external agents or text editors happens entirely outside the app.</li>
-    <li><strong>Deletion &amp; Control:</strong> You can disconnect any workspace in PlayQuill Settings without deleting your files, and manage or delete your workspace folder directly in Finder or the Files app at any time.</li>
-    <li><strong>Independent Tool Notice:</strong> PlayQuill is an independent local utility for third-party game records and is not affiliated with or endorsed by any third-party game publisher, AI provider, or data service. For questions, contact <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>.</li>
+    <li><strong>Built-In Original Example &amp; Optional Game Directories:</strong> When no workspace is saved, choose an account category (and optional ZH/EN language) first. The optional Shan Hai Jing preview opens only after you select Game Builds and explicitly tap "Try Shan Hai Jing Demo First". Blank Game Builds workspaces pre-populate no commercial games; modules appear only when you add compatible local subdirectories yourself (supported optional folder names: <code>genshin/</code>, <code>zzz/</code>, <code>hsr/</code>, <code>wuwa/</code>).</li>
+    <li><strong>Local Workspace &amp; Preferences:</strong> Creating a profile creates a local workspace, not an online account. All 6-category profiles, root <code>AGENTS.md</code> documentation (backed up to <code>backups/AGENTS-&lt;timestamp&gt;.md</code> before any template overwrite), project folders, mindmaps, visual catalogues, checklists, daily check-ins, optional user-controlled game UIDs (<code>preferences.saveUid</code> in <code>user.json</code> and <code>&lt;game&gt;/profile.json</code>), imported DPS reports, custom avatars, and game records stay inside the local or iCloud Drive folder you explicitly grant via the system file picker. Security-scoped folder bookmarks and the language preference (<code>playQuillLanguage</code>) are stored locally via <code>UserDefaults</code> (<code>CA92.1</code>), file timestamps (<code>3B52.1</code>) are read solely to validate file types and symlink safety inside your chosen folder, and UI preferences stay on your device.</li>
+    <li><strong>Zero Network Requests &amp; No AI Features:</strong> PlayQuill initiates no outbound network requests and sends no data to developer servers or third-party endpoints (on macOS, App Sandbox includes the network client entitlement solely for local WebKit helper startup; the bundled page enforces <code>connect-src 'none'</code> and stays on the local page). PlayQuill contains no AI features, calls no LLM APIs, and generates no content. Any editing of your local JSON/Markdown workspace files with external agents or text editors happens entirely outside the app.</li>
+    <li><strong>Deletion &amp; Control:</strong> You can disconnect any workspace or clear saved game UIDs in PlayQuill Settings without deleting your files, and manage or delete your workspace folder directly in Finder or the Files app at any time.</li>
+    <li><strong>Independent Tool Notice:</strong> PlayQuill is an independent local utility not affiliated with or endorsed by any game publisher, AI provider, or data service. For questions, contact <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>.</li>
   </ul>
 </main>
 </body>

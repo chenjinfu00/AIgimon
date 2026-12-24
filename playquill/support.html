@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>游簿（PlayQuill）技术支持 / Support</title>
   <style>
-    :root { color-scheme: light dark; --bg: #f6f7f9; --card: #ffffff; --fg: #1c1f24; --muted: #5c6470; --border: #e3e6ec; --accent: #0071e3; --warn-bg: #fff8e6; --warn-fg: #7a4f01; }
+    :root { color-scheme: light dark; --bg: #f6f7f9; --card: #ffffff; --fg: #1c1f24; --muted: #5c6470; --border: #e3e6ec; --accent: #0071e3; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #111317; --card: #1a1d24; --fg: #f1f3f6; --muted: #a1a9b6; --border: #2a2f3a; --accent: #4aa3ff; --warn-bg: #2a2110; --warn-fg: #f3c86b; }
+      :root { --bg: #111317; --card: #1a1d24; --fg: #f1f3f6; --muted: #a1a9b6; --border: #2a2f3a; --accent: #4aa3ff; }
     }
     * { box-sizing: border-box; }
     body { margin: 0; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--fg); padding: 32px 16px; }
@@ -15,31 +15,42 @@
     h1 { margin: 0 0 8px; font-size: 28px; }
     h2 { margin: 26px 0 10px; font-size: 19px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
     .meta { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .notice { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 16px 0 24px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
     hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
   </style>
 </head>
 <body>
 <main>
   <h1>游簿（PlayQuill）技术支持</h1>
-  <div class="meta">适用于 macOS 14.0+、iOS / iPadOS 17.0+ · <a href="./privacy.html">隐私政策 / Privacy Policy</a> · <a href="../">AIgimon 首页</a></div>
+  <div class="meta">适用于 macOS 14.0+、iOS / iPadOS 17.0+（v1.1+ · 更新：2026-12-23） · <a href="./privacy.html">隐私政策 / Privacy Policy</a> · <a href="./">游簿首页</a> · <a href="../">AIgimon 首页</a></div>
 
   <h2>联系我们 / Contact</h2>
-  <p>如在使用游簿过程中遇到问题、发现缺陷或有功能建议，请发送邮件至：<a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>（建议附上系统版本与游簿版本号，无需附带你的个人游戏数据或 UID）。</p>
+  <p>如在使用游簿过程中遇到问题、发现缺陷或有功能建议，请发送邮件至：<a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>（建议附上系统版本与游簿版本号，无需附带个人敏感数据或 UID）。</p>
 
-  <h2>常见问题 / FAQ</h2>
-  <p><strong>1. 首次打开游簿看到的是什么？如何开始记录自己的资料？</strong><br>在还没有保存个人工作区时，游簿会自动打开内置的《山海经》虚构游戏示例（专门为演示游簿功能而设定），方便你直接离线体验角色穿戴、行装筛选、套装比较与独立 +12 规则的强化概率预览。准备好记录自己的数据时，点击「创建我的账号」，输入昵称并选择本地或 iCloud Drive 储存位置，应用会立即为你创建并切换到干净的空白个人工作区；示例角色、装备和笔记不会混入你的个人目录。下次启动将优先自动恢复你的个人工作区。</p>
-  <p><strong>2. 「创建我的账号」需要注册线上账号或绑定游戏密码吗？</strong><br>不需要。这里的「账号」指保存在你自己所选文件夹内的本地用户档案，不涉及在线注册、云端服务器或任何游戏登录凭据。你也可以在已有工作区内创建和切换多个本地用户档案。</p>
-  <p><strong>3. 提示「上次的数据库暂时打不开」怎么办？</strong><br>如果工作区文件夹被移动、重命名或 iCloud Drive 尚未同步完成，游簿会明确报错而不会静默用示例替代你的个人数据。请在「设置 → 数据文件夹」点击「更换文件夹」重新选择该目录即可恢复访问授权。</p>
-  <p><strong>4. 示例里的装备比较和强化分析会改动游戏存档吗？</strong><br>不会。示例中的装备数据只读，比较与强化概率分析均为纯本机预览计算，不会修改任何游戏穿戴或消耗材料，权重参考分也不代表实战 DPS。</p>
-  <p><strong>5. 个人工作区里为什么部分角色或装备页初始为空？游簿包含 AI 或联网功能吗？</strong><br>游簿是一款纯粹的离线本地 UI 展示与计算工具，<strong>不包含任何 AI 功能、不会生成任何内容，也不发起任何网络请求</strong>。新建个人档案默认从干净的空白工作区开始，不含预置个人数据或第三方游戏立绘。你可以立即离线记录跨游戏攻略、养成目标与每日进度；所有数据均以开放的本地 JSON / Markdown 文件由你自己保管，你可以在应用外使用自己的 Agent 或任意文本编辑器整理本地文件，保存后在游簿中点击「重新读取」即可离线渲染展示与本机计算。</p>
+  <h2>常见问题 / FAQ（中文）</h2>
+  <p><strong>1. 首次打开游簿看到的是什么？如何按用途创建自己的账号或切换中英文？</strong><br>没有已保存的工作区时，首屏支持直接切换「简体中文 / English」并选择 6 种账号类型，填写昵称后点击「选择保存位置并创建…（Choose Folder &amp; Create…）」即可建立空白本地工作区。已有资料请点「打开已有工作区…（Open Existing Workspace…）」。只有选了「游戏养成（Game Builds）」再点「先体验《山海经》示例（Try Shan Hai Jing Demo First）」才会进入内置原创示例，点「返回账号选择（Back to Start）」即可退出。</p>
+  <p><strong>2. 如何让我的外部 Agent 直接写入我指定的文件夹？覆盖模板会丢原文件吗？</strong><br>创建新工作区时，游簿会在根目录自动写入唯一一份协作说明文件 <code>AGENTS.md</code>（已有旧文件夹也可在「接入外部 Agent」页查看、导出或点击「更新内置模板」；覆盖现有 <code>AGENTS.md</code> 前，游簿会先自动备份原文件到 <code>backups/AGENTS-&lt;时间戳&gt;.md</code>，若备份失败则会中止覆盖以保护原文件）。你可以复制接入指令，在应用外提供给自己的外部 Agent 或文本编辑器直接写入本地文件，回到游簿刷新（Mac 按 <code>⌘R</code>）即可加载。</p>
+  <p><strong>3. 游簿包含内置 AI 或会联网上传数据吗？</strong><br>不会。游簿本体完全离线、零出站网络请求、不包含任何 AI 模型或接口，也不会生成任何内容。外部 Agent 协作完全发生在应用外的你自己的设备上。</p>
+  <p><strong>4. 如何在多项目账号中使用交互式路线树（<code>aa.mindmap/1</code>）或书影音可视化档案（<code>aa.mediagrid/1</code>）？</strong><br>在项目子目录下创建 <code>mindmaps/&lt;name&gt;.json</code> 或 <code>pages/catalog.json</code>，并在 <code>project.json</code> 的 <code>pages[]</code> 中配置对应页签。注意：凡是在 <code>project.json</code> 中写了 <code>"guide": "&lt;guideId&gt;"</code> 的页签（包括路线树与书影音的 <code>gallery</code> / <code>overview</code> / <code>done</code> / <code>favorites</code> / <code>wishlist</code>），都需要在同项目的 <code>guides/&lt;guideId&gt;.md</code> 创建对应的 Markdown 文件（至少包含 YAML frontmatter <code>title:</code>），否则该页签会被隐藏；如不需要 Markdown 回退页，可省略 <code>"guide"</code> 仅声明 <code>"page"</code>。</p>
+  <p><strong>5. 如何控制是否保存游戏 UID，或恢复打不开的工作区？</strong><br>在「设置 → 数据与账号」的「游戏 UID 存储」卡片中可自由开关 <code>saveUid</code>（保存在 <code>user.json</code>），也可随时为已添加的游戏目录单独修改或清除 UID。如果工作区文件夹被移动、重命名或 iCloud Drive 尚未同步完成，游簿会明确报错而不会静默用示例替代你的个人数据；请在「设置 → 数据与账号」点击「更换文件夹」重新授权原目录即可恢复。</p>
+
+  <hr>
+
+  <h1>PlayQuill Support &amp; FAQ (English)</h1>
+  <div class="meta">For macOS 14.0+, iOS / iPadOS 17.0+ (v1.1+ · Updated 2026-12-23) · Contact: <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a></div>
+
+  <p><strong>1. How do I start, switch languages, or try the built-in example?</strong><br>On first launch, switch between Simplified Chinese and English right on the Start Screen, pick one of the 6 profile categories, enter a nickname, and click <strong>Choose Folder &amp; Create…</strong> (or click <strong>Open Existing Workspace…</strong> to open an existing folder). To preview the optional original Shan Hai Jing demo without creating a folder, select <strong>Game Builds</strong> and click <strong>Try Shan Hai Jing Demo First</strong>; exit anytime via <strong>Back to Start</strong>.</p>
+  <p><strong>2. How do external Agents work with PlayQuill, and is updating AGENTS.md safe?</strong><br>New workspaces automatically create a root <code>AGENTS.md</code> guide with clean JSON/Markdown schemas and zero personal data. Open <strong>Connect External Agent</strong> to copy your starter prompt, view or export <code>AGENTS.md</code>, or click <strong>Update Built-in Template</strong>. Before overwriting an existing <code>AGENTS.md</code>, PlayQuill atomically backs up your prior copy to <code>backups/AGENTS-&lt;timestamp&gt;.md</code> and aborts if the backup fails.</p>
+  <p><strong>3. Does PlayQuill include built-in AI or make network requests?</strong><br>No. PlayQuill is 100% offline with zero outbound network requests, zero built-in AI models or LLM APIs, and zero generated content. Any external Agent workflow happens entirely outside PlayQuill on your own local folder.</p>
+  <p><strong>4. Why didn’t my custom Mindmap or Media Catalogue tab appear?</strong><br>Any entry in <code>project.json</code> <code>pages[]</code> that specifies <code>"guide": "&lt;guideId&gt;"</code> (including mindmap <code>roadmap</code> tabs or media catalogue tabs) requires a matching <code>guides/&lt;guideId&gt;.md</code> file containing at least YAML frontmatter <code>title:</code>; otherwise PlayQuill hides that tab. To create a standalone <code>aa.page/1</code> tab without a Markdown fallback, omit <code>"guide"</code> and declare only <code>"page"</code>.</p>
+  <p><strong>5. How do I manage optional game UIDs or reconnect a moved iCloud folder?</strong><br>Toggle <code>saveUid</code> or edit/clear stored UIDs per user-added game folder anytime under <strong>Settings → Data &amp; Profiles</strong>. If your folder was moved, renamed, or is still syncing in iCloud Drive, PlayQuill displays a clear error instead of replacing your workspace—simply tap <strong>Change Folder</strong> in Settings to re-authorize it.</p>
 
   <hr>
   <p style="font-size:14px;color:var(--muted)">
-    独立工具声明：游簿（PlayQuill）对第三方游戏提供独立的本地资料整理功能，与任何第三方游戏开发商、发行商或数据平台均无隶属或官方合作关系。<br>
-    PlayQuill is an independent local-first utility and is not affiliated with or endorsed by any third-party game publisher. Operator: Jinfu Chen · Support contact: <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>.
+    独立工具声明：游簿（PlayQuill）为独立第三方本地资料整理与展示工具，与任何游戏开发商、发行商、大模型厂商或第三方数据平台均无隶属或官方合作关系。<br>
+    PlayQuill is an independent local-first utility and is not affiliated with or endorsed by any game publisher or AI provider. Operator: Jinfu Chen · Support contact: <a href="mailto:273286233@qq.com"><strong>273286233@qq.com</strong></a>.
   </p>
 </main>
 </body>

@@ -3,61 +3,324 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>游簿（PlayQuill）— 纯离线本地多游戏养成手账与数据工作区</title>
+  <title>游簿（PlayQuill）— 离线全能本地工作区、路线树与知识手账</title>
+  <meta name="description" content="游簿（PlayQuill）是一款纯粹的离线本地全能工作区，支持 macOS、iPadOS 与 iOS，在一个只属于你的本地或 iCloud Drive 文件夹里统一整理科研课题、学习备考、工程开发、写作创作、生活计划与游戏养成。纯离线、零追踪、零 AI。">
   <style>
-    :root { color-scheme: light dark; --bg: #f6f7f9; --card: #ffffff; --fg: #1c1f24; --muted: #5c6470; --border: #e3e6ec; --accent: #0071e3; }
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f6fa;
+      --card: #ffffff;
+      --card-soft: #f0f2f8;
+      --fg: #181b22;
+      --muted: #5a6270;
+      --border: #e2e6ef;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+    }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #111317; --card: #1a1d24; --fg: #f1f3f6; --muted: #a1a9b6; --border: #2a2f3a; --accent: #4aa3ff; }
+      :root {
+        --bg: #0f1116;
+        --card: #171a22;
+        --card-soft: #1f2430;
+        --fg: #f2f4f8;
+        --muted: #9ea7b8;
+        --border: #282e3b;
+        --accent: #4aa3ff;
+        --accent-soft: rgba(74, 163, 255, 0.14);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--fg); padding: 32px 16px; }
-    main { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px; }
-    h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.2; }
-    .hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-    .hero img { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
-    .hero .meta { margin-bottom: 0; }
-    h2 { margin: 26px 0 10px; font-size: 19px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 24px; }
-    .btn { display: inline-block; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); color: var(--fg); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+    body {
+      margin: 0;
+      font: 15.5px/1.68 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 28px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 14px; color: var(--muted);
+    }
+    .topbar a { color: var(--muted); text-decoration: none; }
+    .topbar a:hover { color: var(--accent); text-decoration: underline; }
+    .lang-switch {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 13px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600;
+      transition: background .15s ease, color .15s ease;
+    }
+    .lang-switch button.active { background: var(--accent); color: #ffffff; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px; box-shadow: var(--shadow);
+    }
+    .hero-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hero-head img {
+      width: 68px; height: 68px; border-radius: 16px; flex: 0 0 auto;
+      box-shadow: 0 8px 20px rgba(34, 24, 92, 0.22);
+    }
+    .hero-copy { flex: 1; min-width: 240px; }
+    .pill {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+      padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 4px; font-size: 32px; line-height: 1.18; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 17px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--fg); text-decoration: none;
+      font-size: 14.5px; font-weight: 600; transition: opacity .15s ease, border-color .15s ease;
+    }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    ul { padding-left: 22px; }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+
+    .hero-banner {
+      margin: 4px 0 0; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: #1d1740;
+    }
+    .hero-banner img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+
+    h2 {
+      margin: 0 0 14px; font-size: 21px; letter-spacing: -0.015em;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    h2 .hint { font-size: 13px; font-weight: 500; color: var(--muted); }
+    p { margin: 8px 0; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .btn:hover { text-decoration: none; opacity: 0.92; }
-    hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
+      padding: 1px 5px; border-radius: 6px; background: var(--card-soft);
+    }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .cat-card {
+      padding: 16px 18px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--card-soft);
+    }
+    .cat-card strong { display: block; font-size: 15.5px; margin-bottom: 5px; }
+    .cat-card p { margin: 0; font-size: 13.8px; color: var(--muted); line-height: 1.55; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .shot {
+      margin: 0; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--card-soft);
+      display: flex; flex-direction: column;
+    }
+    .shot.wide { grid-column: 1 / -1; }
+    .shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+    .shot figcaption { padding: 11px 14px; font-size: 13.5px; color: var(--muted); }
+    .shot figcaption strong { color: var(--fg); margin-right: 6px; }
+
+    .feat-list { padding-left: 20px; margin: 10px 0 0; }
+    .feat-list li { margin: 8px 0; }
+
+    .footer-note {
+      font-size: 13.8px; color: var(--muted); line-height: 1.65;
+      border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px;
+    }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(10, 12, 20, 0.84); backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+
+    @media (max-width: 760px) {
+      .panel { padding: 22px 18px; border-radius: 16px; }
+      h1 { font-size: 26px; }
+      .cat-grid, .gallery { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img src="../assets/playquill.png" alt="游簿（PlayQuill）图标" width="56" height="56">
+<div class="wrap">
+  <nav class="topbar" aria-label="Navigation">
     <div>
-      <h1>游簿（PlayQuill）</h1>
-      <div class="meta">纯离线本地多游戏养成 UI 界面与数据工作区 · Offline-First Local Game Progress UI · <a href="../">AIgimon 首页</a></div>
+      <a href="../" data-zh="← 返回 AIgimon 首页" data-en="← Back to AIgimon">← 返回 AIgimon 首页</a>
+      &nbsp;·&nbsp;
+      <span data-zh="版本 v1.1（更新：2026-12-23）" data-en="Version 1.1 · Updated 2026-12-23">版本 v1.1（更新：2026-12-23）</span>
     </div>
-  </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" id="btn-zh" class="active">简体中文</button>
+      <button type="button" id="btn-en">English</button>
+    </div>
+  </nav>
 
-  <div class="actions">
-    <a class="btn primary" href="./privacy.html">隐私政策 / Privacy Policy</a>
-    <a class="btn" href="./support.html">技术支持与 FAQ / Support</a>
-  </div>
+  <section class="panel">
+    <div class="hero-head">
+      <img src="../assets/playquill.png" alt="游簿（PlayQuill）图标" width="68" height="68">
+      <div class="hero-copy">
+        <span class="pill" data-zh="macOS · iPadOS · iOS · 纯离线 · 零追踪 · 零 AI" data-en="macOS · iPadOS · iOS · 100% Offline · Zero Tracking · Zero AI">macOS · iPadOS · iOS · 纯离线 · 零追踪 · 零 AI</span>
+        <h1 data-zh="游簿（PlayQuill）" data-en="PlayQuill">游簿（PlayQuill）</h1>
+        <p class="sub" data-zh="把科研课题、学习笔记、工程文档、写作大纲、生活计划与游戏养成，统统收进一个只属于你的本地文件夹。" data-en="Organize research, study, engineering, writing, life plans, and game builds inside one local folder you completely own.">把科研课题、学习笔记、工程文档、写作大纲、生活计划与游戏养成，统统收进一个只属于你的本地文件夹。</p>
+      </div>
+    </div>
 
-  <p>游簿（PlayQuill）是一款纯粹的离线本地应用，无需在线注册、不发起任何网络请求、不设开发者云端服务器，也<strong>不包含任何 AI 功能、不会生成任何内容</strong>。你的所有档案、攻略笔记、目标清单、每日打卡与结构化记录均以开放的本地文件（JSON / Markdown / 图片）保存在你自行选择的本机或 iCloud Drive 文件夹中，完全由你自己保管。</p>
+    <div class="actions">
+      <a class="btn primary" href="https://apps.apple.com/app/id6842149140" target="_blank" rel="noopener noreferrer" data-zh="在 App Store 查看" data-en="View on App Store">在 App Store 查看</a>
+      <a class="btn" href="./privacy.html" data-zh="隐私政策 / Privacy Policy" data-en="Privacy Policy">隐私政策 / Privacy Policy</a>
+      <a class="btn" href="./support.html" data-zh="技术支持与 FAQ" data-en="Support &amp; FAQ">技术支持与 FAQ</a>
+    </div>
 
-  <h2>核心特性 / Highlights</h2>
-  <ul>
-    <li><strong>纯离线本地 UI · 零网络与零 AI</strong>：游簿仅专注于离线界面展示、提案审阅与确定性本机计算，不联网、不内嵌大模型、不生成任何内容。你可以在应用外使用自己的 Agent 或任意文本编辑器定制本地工作区文件，保存后由游簿离线渲染展示。</li>
-    <li><strong>内置虚构游戏示例《山海经》</strong>：《山海经》是专门为演示游簿功能而设定的虚构游戏。首次打开可直接离线体验 10 位原创角色、20 套兵器与四套行装的筛选、配装比较与独立 +12 规则强化概率预览。</li>
-    <li><strong>独立本地个人工作区</strong>：点击「创建我的账号」即在本机或 iCloud Drive 建立干净的空白个人目录，示例数据与示例笔记不会混入你的个人档案。</li>
-    <li><strong>多用户与跨游戏管理</strong>：支持多本地用户档案切换与自定义头像、跨游戏攻略与养成目标、按凌晨 4 点翻新的离线每日打卡卡片、多维主词条筛选以及本机强化概率模拟。</li>
-  </ul>
+    <figure class="hero-banner">
+      <img src="./img/hero-zh.jpg" data-src-zh="./img/hero-zh.jpg" data-src-en="./img/hero-en.jpg" alt="游簿（PlayQuill）v1.1 三端实景预览" width="1600" height="900">
+    </figure>
+  </section>
 
-  <hr>
-  <p style="font-size:14px;color:var(--muted)">
-    独立工具声明：游簿（PlayQuill）为独立第三方本地资料展示与整理工具，与任何游戏开发商、发行商、大模型厂商或第三方数据平台均无隶属或官方合作关系。<br>
-    PlayQuill is a purely offline local UI utility with no AI features and no network access. Operator: Jinfu Chen · Contact: <a href="mailto:273286233@qq.com">273286233@qq.com</a>
-  </p>
-</main>
+  <section class="panel">
+    <h2>
+      <span data-zh="一册六用 · 六大空间按类隔离" data-en="One Local Hub · Six Cleanly Isolated Workspaces">一册六用 · 六大空间按类隔离</span>
+      <span class="hint" data-zh="所有内容均以透明 JSON / Markdown / 图片存放于本机或 iCloud Drive" data-en="Plain JSON, Markdown &amp; local images stored on your device or iCloud Drive">所有内容均以透明 JSON / Markdown / 图片存放于本机或 iCloud Drive</span>
+    </h2>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <strong data-zh="科研课题" data-en="Research Projects">科研课题</strong>
+        <p data-zh="按课题独立目录维护进展、合作者分工、核对依据、可勾选复核清单与原生交互式路线树。" data-en="Per-topic folders for progress notes, collaborator logs, verification evidence, review checklists, and interactive roadmaps.">按课题独立目录维护进展、合作者分工、核对依据、可勾选复核清单与原生交互式路线树。</p>
+      </div>
+      <div class="cat-card">
+        <strong data-zh="学习与备考" data-en="Study &amp; Exams">学习与备考</strong>
+        <p data-zh="分科目整理专业框架、错题与疑难本、教材页码出处与考点掌握率清单。" data-en="Subject outlines, mistake notebooks, textbook citations, and topic mastery checklists.">分科目整理专业框架、错题与疑难本、教材页码出处与考点掌握率清单。</p>
+      </div>
+      <div class="cat-card">
+        <strong data-zh="工程与开发" data-en="Engineering &amp; Dev">工程与开发</strong>
+        <p data-zh="独立项目沉淀架构决策（ADR）、故障排查日志、代码定位与测试发版验收表。" data-en="Architecture decisions (ADR), debugging logs, code references, and release checklists.">独立项目沉淀架构决策（ADR）、故障排查日志、代码定位与测试发版验收表。</p>
+      </div>
+      <div class="cat-card">
+        <strong data-zh="写作与创作" data-en="Writing &amp; Creative">写作与创作</strong>
+        <p data-zh="按作品分栏撰写大纲、章节草稿与参考素材，离线实时字数统计与三审校对清单。" data-en="Outlines, chapter drafts, source indexes, real-time offline word counts, and proofreading checklists.">按作品分栏撰写大纲、章节草稿与参考素材，离线实时字数统计与三审校对清单。</p>
+      </div>
+      <div class="cat-card">
+        <strong data-zh="生活与个人计划" data-en="Life &amp; Personal Plans">生活与个人计划</strong>
+        <p data-zh="书影音可视化档案（散点图、日历、海报墙与随机抽片）、旅行行程、采购比价与复盘清单。" data-en="Drawn cinema &amp; book logs (dot plots, calendars, cover walls, random picks), trips, budgets, and checklists.">书影音可视化档案（散点图、日历、海报墙与随机抽片）、旅行行程、采购比价与复盘清单。</p>
+      </div>
+      <div class="cat-card">
+        <strong data-zh="游戏养成" data-en="Game Builds">游戏养成</strong>
+        <p data-zh="空白账号不预置商业游戏，按你实际添加的目录动态呈现角色、装备、配队、抽卡与周期挑战，另内置原创《山海经》示例。" data-en="Blank profiles pre-populate zero commercial games—modules appear only for folders you add, plus an optional original Shan Hai Jing math demo.">空白账号不预置商业游戏，按你实际添加的目录动态呈现角色、装备、配队、抽卡与周期挑战，另内置原创《山海经》示例。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>
+      <span data-zh="v1.1 界面实拍预览" data-en="v1.1 Interface Showcase">v1.1 界面实拍预览</span>
+      <span class="hint" data-zh="点击任意图片放大查看 · 100% 原创演示数据" data-en="Click any image to zoom · 100% original demo data">点击任意图片放大查看 · 100% 原创演示数据</span>
+    </h2>
+    <div class="gallery">
+      <figure class="shot wide">
+        <img src="./img/02-mindmap-zh.jpg" data-src-zh="./img/02-mindmap-zh.jpg" data-src-en="./img/02-mindmap-en.jpg" alt="原生交互式路线树预览" width="1440" height="900" loading="lazy">
+        <figcaption>
+          <strong data-zh="原生交互式路线树（aa.mindmap/1）" data-en="Native Interactive Mindmaps (aa.mindmap/1)">原生交互式路线树（aa.mindmap/1）</strong>
+          <span data-zh="五态筛选（活跃/收敛/剪枝/障碍/暂缓）、剪枝防踩坑原因、跨枝虚线跳转、方向键导航与全屏模式。" data-en="5 semantic statuses, prune-reason callouts, cross-branch links, instant search, keyboard navigation, and fullscreen view.">五态筛选（活跃/收敛/剪枝/障碍/暂缓）、剪枝防踩坑原因、跨枝虚线跳转、方向键导航与全屏模式。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./img/03-media-zh.jpg" data-src-zh="./img/03-media-zh.jpg" data-src-en="./img/03-media-en.jpg" alt="书影音可视化档案预览" width="1440" height="900" loading="lazy">
+        <figcaption>
+          <strong data-zh="可视化书影音档案（aa.mediagrid/1）" data-en="Drawn Media Catalogue (aa.mediagrid/1)">可视化书影音档案（aa.mediagrid/1）</strong>
+          <span data-zh="按年评分点阵、口味分布、五星海报墙与可筛选随机抽片。" data-en="Yearly rating dot plots, taste filters, 5-star cover walls, and local random picks.">按年评分点阵、口味分布、五星海报墙与可筛选随机抽片。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./img/05-agent-zh.jpg" data-src-zh="./img/05-agent-zh.jpg" data-src-en="./img/05-agent-en.jpg" alt="开放目录与接入外部 Agent 预览" width="1440" height="900" loading="lazy">
+        <figcaption>
+          <strong data-zh="开放目录 · 无缝衔接外部 Agent" data-en="Open Folder · Ready for External Agents">开放目录 · 无缝衔接外部 Agent</strong>
+          <span data-zh="自动生成根目录 AGENTS.md 规范与一键复制开场指令，更新前先备份至 backups/。" data-en="Auto-generated root AGENTS.md spec, copyable prompt, and backup-first template updates to backups/.">自动生成根目录 AGENTS.md 规范与一键复制开场指令，更新前先备份至 backups/。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./img/01-hub-zh.jpg" data-src-zh="./img/01-hub-zh.jpg" data-src-en="./img/01-hub-en.jpg" alt="六类账号首屏与中英切换预览" width="1440" height="900" loading="lazy">
+        <figcaption>
+          <strong data-zh="一册六用与双语即时切换" data-en="Six Categories &amp; Bilingual UI">一册六用与双语即时切换</strong>
+          <span data-zh="首屏与设置随时切换简体中文与 English，跨 Mac / iPad / iPhone 共享同一目录。" data-en="Switch Simplified Chinese and English anytime; share one iCloud Drive folder across Mac, iPad, and iPhone.">首屏与设置随时切换简体中文与 English，跨 Mac / iPad / iPhone 共享同一目录。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./img/06-math-zh.jpg" data-src-zh="./img/06-math-zh.jpg" data-src-en="./img/06-math-en.jpg" alt="本机确定性强化概率分布预览" width="1440" height="900" loading="lazy">
+        <figcaption>
+          <strong data-zh="本机精确概率计算（《山海经》示例）" data-en="Exact Local Upgrade Odds (Original Demo)">本机精确概率计算（《山海经》示例）</strong>
+          <span data-zh="全路径精确枚举最终副词条分分布直方图、期望分与剩余成本，纯离线零消耗。" data-en="Exact local enumeration of substat score histograms, expected value, and remaining cost—100% offline.">全路径精确枚举最终副词条分分布直方图、期望分与剩余成本，纯离线零消耗。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-zh="v1.1 核心能力与数据主权" data-en="Core Capabilities &amp; Data Ownership">v1.1 核心能力与数据主权</h2>
+    <ul class="feat-list">
+      <li data-zh="<strong>统一左中右三栏排版</strong>：所有课题、书影音与游戏页面遵循「现状 → 主要内容/下一步 → 怎么用与依据」顺序；角色页聚焦关键突破（<code>aa.key-dupes/1</code>），同成员配队自动合并。" data-en="<strong>Unified 3-Column Layout:</strong> Consistent Left (current state) → Middle (primary content/next steps) → Right (how-to &amp; evidence) flow across all projects, media archives, and game pages, with key breakpoints (<code>aa.key-dupes/1</code>)."><strong>统一左中右三栏排版</strong>：所有课题、书影音与游戏页面遵循「现状 → 主要内容/下一步 → 怎么用与依据」顺序；角色页聚焦关键突破（<code>aa.key-dupes/1</code>），同成员配队自动合并。</li>
+      <li data-zh="<strong>全工作区离线快搜与 Markdown 分栏预览</strong>：无需联网即可秒搜跨课题文档、任务、路线树节点与已添加游戏数据；文档编辑支持编辑、分栏、预览实时切换。" data-en="<strong>Offline Quick Search &amp; Split Markdown Editor:</strong> Search across every guide, checklist, mindmap node, and game entry 100% locally (<code>Cmd+K</code> on Mac), and draft notes with live Edit / Split / Preview modes."><strong>全工作区离线快搜与 Markdown 分栏预览</strong>：无需联网即可秒搜跨课题文档、任务、路线树节点与已添加游戏数据；文档编辑支持编辑、分栏、预览实时切换。</li>
+      <li data-zh="<strong>零网络请求 · 本体零 AI</strong>：游簿不设开发者云端服务器、无需注册、零广告与零追踪，内置页面通过离线 CSP（<code>connect-src 'none'</code>）禁止一切出站连接，不包含任何 AI 模型或内容生成功能。" data-en="<strong>Zero Outbound Network &amp; Zero Built-in AI:</strong> No registration, no cloud lock-in, no tracking, and strict offline CSP (<code>connect-src 'none'</code>). PlayQuill contains no AI models, calls no LLM APIs, and generates no content."><strong>零网络请求 · 本体零 AI</strong>：游簿不设开发者云端服务器、无需注册、零广告与零追踪，内置页面通过离线 CSP（<code>connect-src 'none'</code>）禁止一切出站连接，不包含任何 AI 模型或内容生成功能。</li>
+      <li data-zh="<strong>安全开放的工作区模板</strong>：新建工作区自动写入根目录 <code>AGENTS.md</code>（零个人信息，内含三栏规范、路线树、书影音与多项目 JSON/Markdown 骨架）；在应用内点击「更新内置模板」时，会先备份原文件至 <code>backups/AGENTS-&lt;时间戳&gt;.md</code>，备份失败则中止覆盖。" data-en="<strong>Safe Open-Folder Spec:</strong> New workspaces write a root <code>AGENTS.md</code> schema guide (zero PII). Updating an existing template backs up your prior copy to <code>backups/AGENTS-&lt;timestamp&gt;.md</code> first and aborts if backup fails."><strong>安全开放的工作区模板</strong>：新建工作区自动写入根目录 <code>AGENTS.md</code>（零个人信息，内含三栏规范、路线树、书影音与多项目 JSON/Markdown 骨架）；在应用内点击「更新内置模板」时，会先备份原文件至 <code>backups/AGENTS-&lt;时间戳&gt;.md</code>，备份失败则中止覆盖。</li>
+      <li data-zh="<strong>内置原创《山海经》示例</strong>：首次打开选择「游戏养成（Game Builds）」后，可主动点击「先体验《山海经》示例」免建号浏览 10 位原创角色、20 套兵器、80 件行装、+12 强化分析与互动路线树演示；创建个人账号后立即切换至空白个人目录。" data-en="<strong>Optional Original Shan Hai Jing Preview:</strong> Select Game Builds and tap “Try Shan Hai Jing Demo First” to explore 10 original characters, 20 weapons, 80 items, exact +12 upgrade histograms, and a built-in demo roadmap without creating a folder."><strong>内置原创《山海经》示例</strong>：首次打开选择「游戏养成（Game Builds）」后，可主动点击「先体验《山海经》示例」免建号浏览 10 位原创角色、20 套兵器、80 件行装、+12 强化分析与互动路线树演示；创建个人账号后立即切换至空白个人目录。</li>
+    </ul>
+
+    <div class="footer-note">
+      <div data-zh="独立工具声明：游簿（PlayQuill）为独立第三方本地资料展示与整理工具，与任何游戏开发商、发行商、大模型厂商或第三方数据平台均无隶属或官方合作关系。运营者：Jinfu Chen · 联系邮箱：<a href='mailto:273286233@qq.com'>273286233@qq.com</a>" data-en="Independent Utility Notice: PlayQuill is an independent offline local utility not affiliated with or endorsed by any game publisher, AI provider, or data platform. Operator: Jinfu Chen · Contact: <a href='mailto:273286233@qq.com'>273286233@qq.com</a>">独立工具声明：游簿（PlayQuill）为独立第三方本地资料展示与整理工具，与任何游戏开发商、发行商、大模型厂商或第三方数据平台均无隶属或官方合作关系。运营者：Jinfu Chen · 联系邮箱：<a href="mailto:273286233@qq.com">273286233@qq.com</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <img id="lightbox-img" alt="">
+</div>
+
+<script>
+(function () {
+  var btnZh = document.getElementById('btn-zh');
+  var btnEn = document.getElementById('btn-en');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+
+  function setLang(lang) {
+    var isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'zh-Hans';
+    document.title = isEn
+      ? 'PlayQuill — Offline Local Workspaces, Interactive Mindmaps & Visual Archives'
+      : '游簿（PlayQuill）— 离线全能本地工作区、路线树与知识手账';
+    btnZh.classList.toggle('active', !isEn);
+    btnEn.classList.toggle('active', isEn);
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      el.innerHTML = isEn ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+    });
+    document.querySelectorAll('img[data-src-zh][data-src-en]').forEach(function (img) {
+      img.src = isEn ? img.getAttribute('data-src-en') : img.getAttribute('data-src-zh');
+    });
+    try { localStorage.setItem('pq_site_lang', lang); } catch (e) {}
+  }
+
+  btnZh.addEventListener('click', function () { setLang('zh'); });
+  btnEn.addEventListener('click', function () { setLang('en'); });
+
+  document.querySelectorAll('.hero-banner img, .shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  var saved = null;
+  try { saved = localStorage.getItem('pq_site_lang'); } catch (e) {}
+  if (saved === 'en' || (!saved && navigator.language && !/^zh/i.test(navigator.language))) {
+    setLang('en');
+  }
+})();
+</script>
 </body>
 </html>
